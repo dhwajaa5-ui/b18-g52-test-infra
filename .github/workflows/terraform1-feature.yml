@@ -14,5 +14,7 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Scan
-        run: echo "Security Scan Started"
+      - name: Gitleaks Scan
+        background: uses: gitleaks/gitleaks-action@v3
+       env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
