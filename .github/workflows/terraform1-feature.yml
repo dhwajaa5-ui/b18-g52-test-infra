@@ -1,0 +1,18 @@
+name: Terraform Feature Pipeline
+
+on:
+  push:
+    branches:
+      - feature
+
+jobs:
+  scan:
+    name: Security Scan
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Scan
+        run: echo "Security Scan Started"
